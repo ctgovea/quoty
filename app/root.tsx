@@ -197,8 +197,25 @@ function App() {
 	const theme = useTheme()
 	const matches = useMatches()
 	const isOnSearchPage = matches.find((m) => m.id === 'routes/users/index')
+	const isOnQuotesPage = matches.find((m) => m.id?.startsWith('routes/quotes'))
 	const searchBar = isOnSearchPage ? null : <SearchBar status="idle" />
 	useToast(data.toast)
+
+	// Hide header and footer on quotes pages
+	if (isOnQuotesPage) {
+		return (
+			<OpenImgContextProvider
+				optimizerEndpoint="/resources/images"
+				getSrc={getImgSrc}
+			>
+				<div className="h-screen overflow-hidden">
+					<Outlet />
+				</div>
+				<EpicToaster closeButton position="top-center" theme={theme} />
+				<EpicProgress />
+			</OpenImgContextProvider>
+		)
+	}
 
 	return (
 		<OpenImgContextProvider

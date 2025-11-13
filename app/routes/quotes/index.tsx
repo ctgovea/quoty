@@ -66,26 +66,44 @@ export default function QuotesIndexRoute({
 	loaderData,
 }: Route.ComponentProps) {
 	return (
-		<div className="h-screen w-full relative flex flex-col">
-			<div className="bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-4 z-[1000]">
+		<div className="h-screen w-full relative">
+			{/* Floating search box centered at top */}
+			<div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-md px-4">
 				<SearchAutocomplete
 					tags={loaderData.tags}
 					people={loaderData.allPeople}
 				/>
-				<a
-					href="/quotes/add-person"
-					className="bg-violet-600 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-violet-700 transition-colors whitespace-nowrap"
+			</div>
+
+			{/* Full screen map */}
+			<QuotesMap
+				people={loaderData.people}
+				tags={loaderData.tags}
+				selectedTag={loaderData.selectedTag}
+			/>
+
+			{/* Floating add button in bottom right */}
+			<a
+				href="/quotes/add-person"
+				className="absolute bottom-6 right-6 z-[1000] bg-violet-600 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg hover:bg-violet-700 transition-colors hover:scale-110"
+				aria-label="Add Person"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					className="h-6 w-6"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke="currentColor"
+					strokeWidth={2}
 				>
-					Add Person
-				</a>
-			</div>
-			<div className="flex-1 relative">
-				<QuotesMap
-					people={loaderData.people}
-					tags={loaderData.tags}
-					selectedTag={loaderData.selectedTag}
-				/>
-			</div>
+					<title>Add Person</title>
+					<path
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						d="M12 4v16m8-8H4"
+					/>
+				</svg>
+			</a>
 		</div>
 	)
 }

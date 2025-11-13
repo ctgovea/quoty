@@ -1,6 +1,4 @@
 import React from 'react'
-import { useNavigate } from 'react-router'
-import { SearchBar } from './SearchBar.tsx'
 
 interface Person {
 	id: string
@@ -23,7 +21,6 @@ interface MapProps {
 }
 
 export function Map({ people, tags, selectedTag }: MapProps) {
-	const navigate = useNavigate()
 	const [MapClient, setMapClient] = React.useState<
 		React.ComponentType<{
 			people: Person[]
@@ -39,28 +36,12 @@ export function Map({ people, tags, selectedTag }: MapProps) {
 		})
 	}, [])
 
-	const handleTagFilter = (tagName: string | null) => {
-		const params = new URLSearchParams()
-		if (tagName) {
-			params.set('tag', tagName)
-		}
-		const query = params.toString()
-		navigate(query ? `/quotes?${query}` : '/quotes')
-	}
-
 	// Default center (Europe/Middle East where most saints are from)
 	const center: [number, number] = [40.0, 10.0]
 	const zoom = 3
 
 	return (
 		<div className="relative h-full w-full">
-			<div className="absolute left-4 top-4 z-[1000] w-64">
-				<SearchBar
-					tags={tags}
-					selectedTag={selectedTag}
-					onTagSelect={handleTagFilter}
-				/>
-			</div>
 			{MapClient ? (
 				<MapClient people={people} center={center} zoom={zoom} />
 			) : (
